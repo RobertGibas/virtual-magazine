@@ -1,18 +1,28 @@
 import pytest
 
-from app.models import Product
+from app.models import Product, Supplier
 from app.services.stock import StockError, record_movement
 from sqlalchemy.exc import IntegrityError
 
 
 def make_product(session, stock=0, pack_size=1):
+    supplier = Supplier(name = "Dostawca testowy")
+    session.add(supplier)
+    session.flush()
+
     product = Product(
-        sku="TEST-1", name="Produkt testowy", capacity=40, reorder_point=10, stock=stock, pack_size=pack_size,
+        sku="TEST-1",
+        name="Produkt testowy",
+        capacity=40,
+        reorder_point=10,
+        stock=stock,
+        pack_size=pack_size,
+        supplier_id=supplier.id,
     )
+
     session.add(product)
     session.commit()
     return product
-
 
 def test_delivery_increases_stock(session):
     product = make_product(session)
@@ -58,5 +68,5 @@ def test_unknown_product_is_rejected(session):
         record_movement(session, product_id=999, quantity=1, movement_type="delivery", source="panel")
 
 def test_database_rejects_zero_pack_size(session):
-    with pytest.raises(IntegrityError):
+    with pytest.raises(IntegrityError, match="ck_products_pack_size_positive"):
         make_product(session, pack_size=0)

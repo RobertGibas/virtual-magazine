@@ -5,7 +5,7 @@ from sqlalchemy import DateTime, func, CheckConstraint
 
 from app.db import Base
 
-class Suppliers(Base):
+class Supplier(Base):
     __tablename__ = "suppliers"
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -28,7 +28,7 @@ class Product(Base):
     capacity: Mapped[int]
     reorder_point: Mapped[int]
     pack_size: Mapped[int] = mapped_column(default=1)
-    supplier_id: Mapped[int | None] = mapped_column(ForeignKey("suppliers.id"))
+    supplier_id: Mapped[int] = mapped_column(ForeignKey("suppliers.id"))
 
 class StockMovement(Base):
     __tablename__ = "stock_movements"

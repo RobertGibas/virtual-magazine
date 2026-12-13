@@ -27,5 +27,5 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     with op.batch_alter_table("products") as batch_op:
-        batch_op.drop_constraint("ck_products_pack_size_positive", type="check")
+        batch_op.drop_constraint("ck_products_pack_size_positive", type_="check")
         batch_op.alter_column("pack_size", new_column_name="min_order_qty")
