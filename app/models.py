@@ -5,6 +5,12 @@ from sqlalchemy import DateTime, func, CheckConstraint
 
 from app.db import Base
 
+
+ORDER_PROPOSED = "proposed"
+ORDER_APPROVED = "approved"
+ORDER_RECEIVED = "received"
+ORDER_CANCELLED = "cancelled"
+
 class Supplier(Base):
     __tablename__ = "suppliers"
 
